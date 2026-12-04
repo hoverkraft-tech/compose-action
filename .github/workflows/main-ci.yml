@@ -44,7 +44,7 @@ jobs:
 
       - name: 📖 Generate documentation
         id: generate-documentation
-        uses: hoverkraft-tech/ci-dokumentor@93a10eb9c637d6b06ef394f12d60189b192b87c2 # 0.6.1
+        uses: hoverkraft-tech/ci-dokumentor@f3247c6d5858347a11b4a328d9626750b4d49517 # 0.6.2
         with:
           source: action.yml
           # yamllint disable rule:line-length
@@ -69,7 +69,7 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
 
-      - uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@f165c0ca3e88604611481e1408ace1e0e3a5ee47 # 4.3.1
+      - uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@af0bdd6313bd49aaf4a8a7f0de005fb0db856b03 # 4.3.3
         with:
           github-token: ${{ steps.generate-token.outputs.token }}
           branch: docs/actions-workflows-documentation-update
@@ -93,7 +93,7 @@ jobs:
   sync-docs:
     needs: prepare-docs
     if: needs.prepare-docs.outputs.artifact-id
-    uses: hoverkraft-tech/public-docs/.github/workflows/sync-docs-dispatcher.yml@f3c9291760d927e6214e8d5f0a376af2d537c369 # 0.4.0
+    uses: hoverkraft-tech/public-docs/.github/workflows/sync-docs-dispatcher.yml@ae92040858c538b6734dac4c37ca2d5f2dde486a # 0.5.0
     permissions:
       contents: read
     with:
