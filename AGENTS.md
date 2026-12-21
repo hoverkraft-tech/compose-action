@@ -24,7 +24,7 @@ This file exists so automated contributors (Copilot agents, bots, scripts) follo
 - Favor small, reviewable diffs. Coordinate large refactors with maintainers before starting.
 - Keep behavior changes documented: update `README.md` and any affected workflow snippets.
 - Never hardcode secrets, tokens, or personal data. Use GitHub Actions secrets or ask maintainers to provision them.
-- Node 20+ is required. Match the tooling versions declared in `package.json`.
+- Use the Node.js version in [`.node-version`](./.node-version) for local and CI checks. See [`package.json`](./package.json) for the supported range.
 
 ## Agent operational contract (when modifying code)
 
