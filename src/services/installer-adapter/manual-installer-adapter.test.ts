@@ -1,4 +1,7 @@
+import { mkdtempDisposableSync, writeFileSync } from "node:fs";
 import type { OutgoingHttpHeaders } from "node:http";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import type { ExecOptions } from "@actions/exec";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -10,13 +13,6 @@ const execMock =
 
 vi.doMock("@actions/exec", () => ({
   exec: execMock,
-}));
-
-// Mock @actions/io
-const mkdirPMock = vi.fn<(fsPath: string) => Promise<void>>();
-
-vi.doMock("@actions/io", () => ({
-  mkdirP: mkdirPMock,
 }));
 
 // Mock @actions/tool-cache
@@ -72,9 +68,12 @@ describe("ManualInstallerAdapter", () => {
   });
 
   describe("install", () => {
-    it("should install docker compose correctly", async () => {
+    it("should install the plugin when the checkout contains a docker-compose file", async () => {
       // Arrange
       const version = "v2.29.0";
+      using checkout = mkdtempDisposableSync(join(tmpdir(), "compose-action-"));
+      writeFileSync(join(checkout.path, "docker-compose"), "existing file");
+      const cwd = process.cwd();
 
       execMock.mockImplementationOnce(async (_command, _args, options) => {
         options?.listeners?.stdout?.(Buffer.from("Linux\n"));
@@ -89,10 +88,14 @@ describe("ManualInstallerAdapter", () => {
       process.env.HOME = "/home/test";
 
       // Act
-      await adapter.install(version);
+      process.chdir(checkout.path);
+      try {
+        await adapter.install(version);
+      } finally {
+        process.chdir(cwd);
+      }
 
       // Assert
-      expect(mkdirPMock).toHaveBeenCalledWith("docker-compose");
       expect(execMock).toHaveBeenNthCalledWith(1, "uname -s", [], {
         listeners: { stdout: expect.any(Function) },
       });
@@ -159,7 +162,6 @@ describe("ManualInstallerAdapter", () => {
       await adapter.install(version);
 
       // Assert
-      expect(mkdirPMock).toHaveBeenCalledWith("docker-compose");
       expect(execMock).toHaveBeenNthCalledWith(1, "uname -s", [], {
         listeners: { stdout: expect.any(Function) },
       });

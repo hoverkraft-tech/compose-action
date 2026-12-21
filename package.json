@@ -22,18 +22,19 @@
     ".": "./dist/index.js"
   },
   "engines": {
-    "node": ">=24"
+    "node": "^24.15.0 || >=26.0.0"
   },
   "dependencies": {
     "@actions/core": "^3.0.1",
+    "@actions/exec": "^3.0.0",
     "@actions/github": "^9.1.1",
     "@actions/tool-cache": "^4.0.0",
-    "@octokit/action": "^8.0.4",
     "docker-compose": "^1.5.0"
   },
   "devDependencies": {
     "@ts-dev-tools/core": "^1.14.4",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
   },
   "scripts": {
     "prepackage": "rm -rf dist",
@@ -89,6 +90,6 @@
     "version": "20260604100000-migrate-to-vitest"
   },
   "allowScripts": {
-    "esbuild@0.28.1": true
+    "esbuild@0.28.2": true
   }
 }

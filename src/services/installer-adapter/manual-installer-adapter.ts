@@ -1,15 +1,10 @@
-import { basename } from "node:path";
 import { exec } from "@actions/exec";
-import { mkdirP } from "@actions/io";
 import { cacheFile, downloadTool } from "@actions/tool-cache";
 import type { DockerComposeInstallerAdapter } from "./docker-compose-installer-adapter.js";
 
 export class ManualInstallerAdapter implements DockerComposeInstallerAdapter {
   async install(version: string): Promise<void> {
     const dockerComposePluginPath = await this.getDockerComposePluginPath();
-
-    // Create the directory if it doesn't exist
-    await mkdirP(basename(dockerComposePluginPath));
 
     await this.downloadFile(version, dockerComposePluginPath);
     await exec(`chmod +x ${dockerComposePluginPath}`);
