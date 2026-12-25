@@ -36,7 +36,7 @@ jobs:
       tag: ${{ steps.plan.outputs.tag }}
     steps:
       - id: plan
-        uses: hoverkraft-tech/ci-github-publish/actions/release/plan@bf24f894f60a3def62a8750f3964d05acb052c11 # 3.1.2
+        uses: hoverkraft-tech/ci-github-publish/actions/release/plan@9bdc7cb1abaa42bed6ecd66f48a742a22169a06a # 3.1.6
         with:
           target-ref: ${{ github.sha }}
           config-overrides: ${{ env.RELEASE_CONFIG_OVERRIDES }}
@@ -73,7 +73,7 @@ jobs:
           permission-pull-requests: read
 
       - name: Publish release and AI summary
-        uses: hoverkraft-tech/ci-github-publish/actions/release/create@bf24f894f60a3def62a8750f3964d05acb052c11 # 3.1.2
+        uses: hoverkraft-tech/ci-github-publish/actions/release/create@9bdc7cb1abaa42bed6ecd66f48a742a22169a06a # 3.1.6
         with:
           tag: ${{ needs.plan.outputs.tag }}
           target-ref: ${{ github.sha }}
