@@ -13,7 +13,7 @@ permissions: {}
 
 jobs:
   release:
-    uses: hoverkraft-tech/ci-github-publish/.github/workflows/prepare-release.yml@bf24f894f60a3def62a8750f3964d05acb052c11 # 3.1.2
+    uses: hoverkraft-tech/ci-github-publish/.github/workflows/prepare-release.yml@9bdc7cb1abaa42bed6ecd66f48a742a22169a06a # 3.1.6
     permissions:
       contents: read
       pull-requests: write
