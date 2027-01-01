@@ -36,7 +36,7 @@ jobs:
       tag: ${{ steps.plan.outputs.tag }}
     steps:
       - id: plan
-        uses: hoverkraft-tech/ci-github-publish/actions/release/plan@bf24f894f60a3def62a8750f3964d05acb052c11 # 3.1.2
+        uses: hoverkraft-tech/ci-github-publish/actions/release/plan@6e5e8ea10078a0d4361e09c00b1490029b255c20 # 4.0.0
         with:
           target-ref: ${{ github.sha }}
           config-overrides: ${{ env.RELEASE_CONFIG_OVERRIDES }}
@@ -65,7 +65,7 @@ jobs:
       pull-requests: read
     steps:
       - id: generate-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.CI_BOT_APP_CLIENT_ID }}
           private-key: ${{ secrets.CI_BOT_APP_PRIVATE_KEY }} # zizmor: ignore[secrets-outside-env] release identity triggers tag documentation
@@ -73,7 +73,7 @@ jobs:
           permission-pull-requests: read
 
       - name: Publish release and AI summary
-        uses: hoverkraft-tech/ci-github-publish/actions/release/create@bf24f894f60a3def62a8750f3964d05acb052c11 # 3.1.2
+        uses: hoverkraft-tech/ci-github-publish/actions/release/create@6e5e8ea10078a0d4361e09c00b1490029b255c20 # 4.0.0
         with:
           tag: ${{ needs.plan.outputs.tag }}
           target-ref: ${{ github.sha }}
